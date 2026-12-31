@@ -152,6 +152,8 @@ All of them in the background, with `./bloodlathe watch NAME` beside them.
 
 Show the new one beside the first. `./bloodlathe next NAME` lists the pictures to look at. What looks wrong, and how to mend it: [Troubleshooting](docs/troubleshooting.md).
 
+For procedural PBR micro-detail, custom roughness/metallic/AO, or emissive layers via the companion Patina fork without changing the rig or animations, run `./bloodlathe patina NAME` ([docs/patina.md](docs/patina.md)).
+
 ## 7. Ready for a game
 
 ```sh

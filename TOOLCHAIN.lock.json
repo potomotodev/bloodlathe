@@ -1,0 +1,42 @@
+{
+  "fork": "potomotodev/bloodlathe",
+  "upstream": {
+    "repository": "Sstobo/bloodlathe",
+    "commit": "8c72c366a2272f6547c8d1011f8f5242d1ff0ea5"
+  },
+  "toolchain": {
+    "blood": {
+      "version": "0.0.25",
+      "repository": "anomalyco/blood",
+      "commit": "427981f4d5a53da52eaa1f70b75170bd23c2de46",
+      "packages_lock": "package.lock",
+      "checksums_file": "tools/blood/SHA256SUMS.txt",
+      "archives": {
+        "linux-x86_64": {
+          "filename": "blood-0.0.25-linux-x86_64.tar.gz",
+          "sha256": "0c5e90877eda2a174500dbe02f37b35b0c5e771a7e60919b3eb42cb517fd7e84"
+        },
+        "linux-arm64": {
+          "filename": "blood-0.0.25-linux-arm64.tar.gz",
+          "sha256": "68a0dd09f4386ee8a39c4120857e015fc94afa1830ca98341bb7a0fb294b2249"
+        },
+        "macos-arm64": {
+          "filename": "blood-0.0.25-macos-arm64.tar.gz",
+          "sha256": "d480f13c805a11a829297fd5dcc9cb0cef71fbcbbacae87725dd3edaabdbe566"
+        }
+      },
+      "offline_install": "Place blood-0.0.25-<host>.tar.gz in tools/blood/cache/ or set BLOOD_ARCHIVE=/path/to/archive before running ./bloodlathe setup"
+    },
+    "node": ">=22",
+    "clang": ">=16",
+    "python_pillow": "Python 3 with Pillow (for PNG/JPEG decode/encode in tools/patina/bridge.mjs)"
+  },
+  "companion": {
+    "patina": {
+      "fork": "potomotodev/patina-toolset",
+      "upstream": "Kim2091/patina-toolset",
+      "commit": "57d4a6267250df38dd616475400ac840df983fdc",
+      "export_contract": "patina export <recipe.pat> -o <dir> --size <N> --profile png --normal gl [--supersample 2] [--device cpu|gpu] --json"
+    }
+  }
+}
