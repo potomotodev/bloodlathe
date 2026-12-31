@@ -2,3 +2,4 @@ out/
 !stage/out/
 target/
 .env.local
+tools/blood/cache/

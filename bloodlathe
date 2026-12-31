@@ -33,6 +33,7 @@
 #   ./bloodlathe fourarms NAME on|none                   a second pair of arms for a finished person, armed and fighting
 #   ./bloodlathe explode NAME                            the pieces it comes apart into when something blows it up. Every build makes them: this is for one built before
 #   ./bloodlathe far NAME [MOVE ...]                      for far away and for crowds: a light body, and snapshots from all sides
+#   ./bloodlathe patina NAME [inspect|init|undo]         upgrade .glb PBR textures using Patina procedural recipes (docs/patina.md)
 #   ./bloodlathe watch NAME                              while one of these is at work: waits for its next step and says which pictures to show
 #   ./bloodlathe next NAME                               what this character needs now
 #   ./bloodlathe show [NAME]                             see it move, in your browser: build and make end with this
@@ -163,6 +164,7 @@ explode) ready; known "${1:-}"; [ "$(body "$1")" != prop ] || stop "A thing with
   [ -f "$(place "$1")/$1.glb" ] || stop "Build it first: ./bloodlathe build $1"
   studio/bloodlathe/explode.sh "$@"; echo "Blow it up: ./bloodlathe show $1, and there Meteor" ;;
 far) ready; known "${1:-}"; exec studio/bloodlathe/far.sh "$@" ;;
+patina) command -v node >/dev/null 2>&1 || stop "Run ./bloodlathe setup first"; exec studio/bloodlathe/patina.sh "$@" ;;
 show) command -v node >/dev/null 2>&1 || stop "Run ./bloodlathe setup first"; exec node stage/show.mjs "$@" ;;
 watch) command -v node >/dev/null 2>&1 || stop "Run ./bloodlathe setup first"; named "${1:-}"; exec node $scripts/steps.mjs watch "$@" ;;
 legs) command -v node >/dev/null 2>&1 || stop "Run ./bloodlathe setup first"; known "${1:-}"; case $(body "$1") in animal|beast|snake|chain) ;; *) stop "So far only an animal, a beast, a snake, a chain or a crawler finds its own footing" ;; esac

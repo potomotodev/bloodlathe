@@ -37,10 +37,23 @@ if [ ! -s "$HOME/.blood/toolchains/v$VER/std-store/sysroot.k2" ]; then
     "Linux aarch64") host=linux-arm64 ;;
     *) echo "There is no ready-made Blood for $(uname -sm)." >&2; exit 1 ;;
   esac
-  tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
   file="blood-$VER-$host.tar.gz"
-  curl -fsSL --proto '=https' --retry 3 -o "$tmp/$file" "https://github.com/anomalyco/blood/releases/download/v$VER/$file"
-  sh "$here/install.sh" --version "$VER" --archive "$tmp/$file" --checksums "$here/SHA256SUMS.txt"
+  local_archive="${BLOOD_ARCHIVE:-}"
+  if [ -z "$local_archive" ] && [ -n "${BLOOD_ARCHIVE_DIR:-}" ] && [ -f "$BLOOD_ARCHIVE_DIR/$file" ]; then
+    local_archive="$BLOOD_ARCHIVE_DIR/$file"
+  fi
+  if [ -z "$local_archive" ] && [ -f "$here/cache/$file" ]; then
+    local_archive="$here/cache/$file"
+  fi
+  if [ -n "$local_archive" ]; then
+    [ -f "$local_archive" ] || { echo "BLOOD_ARCHIVE not found: $local_archive" >&2; exit 1; }
+    sh "$here/install.sh" --version "$VER" --archive "$local_archive" --checksums "$here/SHA256SUMS.txt"
+  else
+    tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+    url="${BLOOD_MIRROR_URL:-https://github.com/${BLOOD_RELEASE_REPO:-anomalyco/blood}/releases/download/v$VER/$file}"
+    curl -fsSL --proto '=https' --retry 3 -o "$tmp/$file" "$url"
+    sh "$here/install.sh" --version "$VER" --archive "$tmp/$file" --checksums "$here/SHA256SUMS.txt"
+  fi
 fi
 add_path
 "$bin/blood" --version
